@@ -154,8 +154,8 @@ local screenGui = make("ScreenGui", {
 }, playerGui)
 
 local mainFrame = make("Frame", {
-    Size = UDim2.new(0, 200, 0, 92),
-    Position = UDim2.new(0, 20, 0.5, -46),
+    Size = UDim2.new(0, 200, 0, 126),
+    Position = UDim2.new(0, 20, 0.5, -63),
     BackgroundColor3 = DARK,
     BorderSizePixel = 0,
     Active = true,
@@ -188,6 +188,34 @@ local toggleBtn = make("TextButton", {
 }, mainFrame)
 make("UICorner", { CornerRadius = UDim.new(0, 7) }, toggleBtn)
 
+local discordBtn = make("TextButton", {
+    Size = UDim2.new(1, -20, 0, 32),
+    Position = UDim2.new(0, 10, 0, 86),
+    BackgroundColor3 = PANEL,
+    BorderSizePixel = 0,
+    Text = "Copy Discord link",
+    Font = Enum.Font.GothamBold,
+    TextSize = 13,
+    TextColor3 = SILVER,
+    AutoButtonColor = false,
+}, mainFrame)
+make("UICorner", { CornerRadius = UDim.new(0, 7) }, discordBtn)
+
+local DISCORD_INVITE = "https://discord.gg/X2C8pSx3qV"
+
+discordBtn.MouseButton1Click:Connect(function()
+    local copied = false
+    if setclipboard then
+        copied = pcall(setclipboard, DISCORD_INVITE)
+    elseif toclipboard then
+        copied = pcall(toclipboard, DISCORD_INVITE)
+    end
+    discordBtn.Text = copied and "Copied!" or DISCORD_INVITE
+    task.delay(1.5, function()
+        discordBtn.Text = "Copy Discord link"
+    end)
+end)
+
 toggleBtn.MouseButton1Click:Connect(function()
     invisibleActive = not invisibleActive
     if invisibleActive then
@@ -207,8 +235,8 @@ local minimized = false
 title.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 then
         minimized = not minimized
-        mainFrame.Size = minimized and UDim2.new(0, 200, 0, 36) or UDim2.new(0, 200, 0, 92)
+        mainFrame.Size = minimized and UDim2.new(0, 200, 0, 36) or UDim2.new(0, 200, 0, 126)
         toggleBtn.Visible = not minimized
+        discordBtn.Visible = not minimized
     end
 end)
-
